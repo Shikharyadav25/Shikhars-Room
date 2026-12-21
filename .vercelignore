@@ -1,0 +1,6 @@
+README.md
+art-direction.md
+tests/
+.env*
+.vercel/
+.gitignore

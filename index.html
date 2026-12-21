@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Shikhar Yadav · Shikhar XP</title>
+    <meta name="theme-color" content="#261406" />
+    <meta
+      name="description"
+      content="Step into Shikhar Yadav’s room in Kanpur. Explore full-stack projects, applied machine learning, hackathons and a résumé on a retro desktop."
+    />
+    <meta property="og:title" content="Shikhar Yadav · Shikhar XP" />
+    <meta
+      property="og:description"
+      content="A developer’s desk in Kanpur. Turn on the computer to explore my work."
+    />
+    <meta property="og:image" content="https://shikhar-room.vercel.app/assets/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shikhar XP on a vintage computer in a sunny room in Kanpur" />
+    <meta property="og:url" content="https://shikhar-room.vercel.app/" />
+    <link rel="canonical" href="https://shikhar-room.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="assets/room.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hill.webp" />
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="css/room.css" />
+    <link rel="stylesheet" href="css/desktop.css" />
+  </head>
+  <body>
+    <main id="room" aria-label="Shikhar Yadav’s interactive room">
+      <img
+        id="poster"
+        src="assets/room.webp"
+        alt="A sunset over Kanpur, an old computer, a desk full of projects and a sleeping cat."
+        draggable="false"
+      />
+      <canvas id="world" aria-hidden="true"></canvas>
+      <div id="dust" aria-hidden="true"></div>
+      <div id="objects" aria-label="Explore the room"></div>
+      <div id="tip" aria-hidden="true"></div>
+      <div class="room-tools">
+        <button
+          id="hints"
+          class="control small"
+          title="Show interactive objects"
+          aria-label="Show interactive objects"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.3" />
+            <path d="M9.1 9a3 3 0 1 1 4.3 2.6c-1.1.55-1.4.9-1.4 2.1M12 17h.01" />
+          </svg>
+        </button>
+        <button
+          id="sound"
+          class="control small"
+          title="Mute sound"
+          aria-label="Mute sound"
+          aria-pressed="false"
+        ></button>
+      </div>
+      <div id="room-footer">
+        <a class="control paper" href="https://shikhar-yadav.netlify.app/" target="_blank" rel="noopener"
+          >One-page portfolio <svg viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+        ></a>
+        <button id="power" aria-label="Power on Shikhar’s computer">
+          <svg class="mouse" viewBox="0 0 20 26">
+            <rect x="2" y="1.5" width="16" height="23" rx="8" />
+            <path d="M10 7v4" />
+          </svg>
+          <span class="pointer">Click the computer to start</span
+          ><span class="touch">Tap the computer to start</span>
+        </button>
+        <button class="control" id="skip">
+          Skip to desktop <svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6" /></svg>
+        </button>
+      </div>
+      <div id="secrets" role="status"></div>
+    </main>
+    <div id="outside" hidden>
+      <button id="back" class="control">
+        <svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6" /></svg> Back to room
+      </button>
+      <button id="expand" class="control">Fill screen</button>
+    </div>
+    <section id="display" aria-label="Shikhar XP desktop" inert>
+      <div id="wallpaper"></div>
+      <div id="icons"></div>
+      <div id="logo" aria-hidden="true">Shikhar<sup>xp</sup></div>
+      <div id="windows"></div>
+      <nav id="start-menu" aria-label="Start menu" hidden></nav>
+      <footer id="taskbar">
+        <button id="start" aria-expanded="false" aria-controls="start-menu">
+          <span id="start-icon"></span>start
+        </button>
+        <div id="tasks"></div>
+        <div id="tray">
+          <button
+            id="theme"
+            aria-label="Change wallpaper lighting"
+            title="Change wallpaper lighting"
+          ></button>
+          <button id="volume" aria-label="Mute sound"></button>
+          <button id="time" title="Time in Kanpur, India"></button>
+        </div>
+      </footer>
+      <div id="glass"></div>
+      <div id="boot" aria-hidden="true">
+        <div>Shikhar<sup>xp</sup></div>
+        <span><i></i></span>
+      </div>
+    </section>
+    <aside id="toast" role="status"></aside>
+    <article class="sr" aria-label="Portfolio overview">
+      <h1>Shikhar Yadav</h1>
+      <p>
+        Computer Science Engineering at Pranveer Singh Institute of Technology, Kanpur. Full-stack
+        development and applied machine learning.
+      </p>
+      <a href="#projects">Projects</a><a href="#hackathons">Hackathons</a>
+      <a href="assets/Shikhar-Yadav-Resume.pdf">Résumé</a>
+      <a href="https://github.com/Shikharyadav25">GitHub</a>
+      <a href="mailto:shikharyadav704@gmail.com">Email Shikhar</a>
+    </article>
+    <noscript
+      ><style>
+        .sr {
+          clip-path: none;
+          inset: 10%;
+          width: auto;
+          height: auto;
+          background: #f5f0e0;
+          padding: 2rem;
+        }
+        .sr a {
+          display: block;
+          margin: 10px 0;
+        }
+        a[href^='#'] {
+          display: none;
+        }
+        #room,
+        #display {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script src="js/profile.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/desktop.js"></script>
+    <script src="js/room.js"></script>
+  </body>
+</html>

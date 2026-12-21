@@ -51,4 +51,4 @@ NODE_PATH="$tools_dir/node_modules" ENGINE=webkit node tests/smoke.cjs
 
 Set the environment variable `BASE` to `https://shikhar-room.vercel.app/` for production checks. The suite opens apps, tests the download and direct links, and checks six viewport sizes.
 
-To publish a future change from the linked local folder, run `vercel deploy --prod`. If working from the ZIP, link the folder to the existing project with `vercel link --project shikhar-room` first. The ZIP excludes local Vercel credentials and project state.
+The Vercel project `shikhar-room` tracks this repository’s `main` branch. Pushing changes to `main` deploys the room to [shikhar-room.vercel.app](https://shikhar-room.vercel.app/). The one-page portfolio is maintained separately.
